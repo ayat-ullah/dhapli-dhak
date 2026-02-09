@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FFD54F">
+    <meta name="description" content="Your gentle companion to help avoid head bumps">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- iOS PWA Support -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Dhapli Dhak">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    
+    <title>Dhapli Dhak Protector 🌻</title>
+    
+    <style>
+        /* Beautiful Sunflower Theme */
+        :root {
+            --sunflower-yellow: #FFD54F;
+            --sunflower-light: #FFEB3B;
+            --sunflower-orange: #FF6F00;
+            --cream-bg: #FFF9E6;
+            --brown-text: #5D4037;
+            --brown-light: #8D6E63;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--cream-bg);
+            color: var(--brown-text);
+            padding: 0;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--sunflower-yellow) 0%, var(--sunflower-light) 100%);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            color: var(--brown-text);
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        /* Container */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            padding-bottom: 80px;
+        }
+
+        /* Sunflower Mascot */
+        .mascot {
+            text-align: center;
+            margin: 30px 0;
+            font-size: 120px;
+            animation: gentle-sway 3s ease-in-out infinite;
+        }
+
+        @keyframes gentle-sway {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+
+        /* Streak Card */
+        .streak-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-align: center;
+            border: 3px solid var(--sunflower-light);
+        }
+
+        .streak-number {
+            font-size: 64px;
+            font-weight: bold;
+            color: var(--sunflower-orange);
+        }
+
+        .streak-text {
+            font-size: 20px;
+            margin-top: 10px;
+            color: var(--brown-text);
+        }
+
+        .total-incidents {
+            font-size: 14px;
+            color: var(--brown-light);
+            margin-top: 10px;
+        }
+
+        /* Button Styles */
+        .btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: var(--sunflower-orange);
+            color: white;
+            box-shadow: 0 4px 12px rgba(255, 111, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(255, 111, 0, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--brown-text);
+            border: 2px solid var(--sunflower-yellow);
+        }
+
+        .btn-secondary:hover {
+            background: var(--sunflower-light);
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .card h3 {
+            color: var(--brown-text);
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .stat-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px 20px 0 0;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 30px 20px;
+            animation: slideUp 0.3s;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .modal-header {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--brown-text);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 30px;
+            cursor: pointer;
+            color: var(--brown-light);
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin: 20px 0;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--brown-text);
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .radio-option {
+            background: var(--cream-bg);
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .radio-option:hover {
+            border-color: var(--sunflower-yellow);
+        }
+
+        .radio-option.selected {
+            background: var(--sunflower-light);
+            border-color: var(--sunflower-orange);
+        }
+
+        /* Settings Toggle */
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 0;
+        }
+
+        .switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 26px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--sunflower-orange);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            border-radius: 25px;
+            background: white;
+            border: 2px solid var(--sunflower-yellow);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            background: var(--sunflower-yellow);
+            color: var(--brown-text);
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Hidden class */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Install Button */
+        .install-prompt {
+            background: linear-gradient(135deg, var(--sunflower-orange) 0%, #FF8F00 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(255, 111, 0, 0.3);
+        }
+
+        .install-prompt:hover {
+            transform: scale(1.02);
+        }
+
+        /* Protection Dashboard */
+        #protection-dashboard {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        #protection-dashboard h2 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--brown-text);
+        }
+
+        .status {
+            margin: 15px 0;
+            font-size: 16px;
+        }
+
+        .guidance {
+            font-size: 16px;
+            margin: 15px 0;
+            padding: 15px;
+            background: var(--cream-bg);
+            border-radius: 10px;
+            text-align: center;
+            opacity: 0.6;
+            transition: all 0.3s;
+        }
+
+        /* Time Picker */
+        .time-picker {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin: 15px 0;
+        }
+
+        .time-picker input {
+            width: 80px;
+            padding: 10px;
+            border: 2px solid var(--sunflower-yellow);
+            border-radius: 8px;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        .time-picker button {
+            padding: 10px 20px;
+            background: var(--sunflower-orange);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .reminder-time-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: var(--cream-bg);
+            border-radius: 8px;
+            margin: 8px 0;
+        }
+
+        .reminder-time-item span {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>🌻 Dhapli Dhak Protector</h1>
+    </div>
+
+    <!-- Install Prompt (shows if not installed) -->
+    <div id="installPrompt" class="install-prompt hidden">
+        📱 App install kayo Dhaprari 🌻
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Sunflower Mascot -->
+        <div class="mascot">🌻</div>
+
+        <!-- Streak Card -->
+        <div class="streak-card">
+            <div class="streak-number" id="streakNumber">0</div>
+            <div class="streak-text">days dhak free!</div>
+            <div class="total-incidents" id="totalIncidents">Total dhaks: 0</div>
+        </div>
+
+        <!-- Quick Log Button -->
+        <button class="btn btn-primary" onclick="showLogModal()">
+            ➕ Log Dhak
+        </button>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab('home', event)">🏠 Home</div>
+            <div class="tab" onclick="switchTab('patterns', event)">📊 Patterns</div>
+            <div class="tab" onclick="switchTab('settings', event)">⚙️ Settings</div>
+        </div>
+
+        <!-- Home Tab -->
+        <div id="homeTab" class="tab-content active">
+            <!-- Protection Dashboard -->
+            <div id="protection-dashboard">
+                <h2>🌻 Dhak Protection Dashboard</h2>
+
+                <div class="status">
+                    <strong>Motion Shield Status:</strong>
+                    <span id="protectionStatus">OFF 🔴</span>
+                </div>
+
+                <button class="btn btn-primary" id="toggleProtection">
+                    🛡️ Turn Dhak Shield ON
+                </button>
+                
+                <button class="btn btn-secondary" onclick="testMotionShield()" style="margin-top: 10px;">
+                    🧪 Test Motion Shield
+                </button>
+
+                <div class="guidance" id="guidanceText">
+                    Hand on head before standing 🌻
+                </div>
+            </div>
+
+            <!-- Recent Incidents -->
+            <div class="card">
+                <h3>Recent Dhaks</h3>
+                <div id="recentIncidents">
+                    <p style="text-align: center; color: var(--brown-light); padding: 20px;">
+                        No dhaks yet, Yayyyy 🥹
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Patterns Tab -->
+        <div id="patternsTab" class="tab-content">
+            <div class="card">
+                <h3>🏠 High Risk Places</h3>
+                <div id="locationStats">
+                    <p style="text-align: center; color: var(--brown-light); padding: 20px;">No data yet</p>
+                </div>
+            </div>
+            <div class="card">
+                <h3>🏃 Common Activities</h3>
+                <div id="activityStats">
+                    <p style="text-align: center; color: var(--brown-light); padding: 20px;">No data yet</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="settingsTab" class="tab-content">
+            <div class="card">
+                <h3>📳 Vibration Alerts</h3>
+                <div class="toggle-switch">
+                    <span>Enable Vibration</span>
+                    <label class="switch">
+                        <input type="checkbox" id="vibrationToggle" checked onchange="saveSettingsFromUI()">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>Vibration Intensity</label>
+                    <input type="range" min="1" max="3" value="2" id="vibrationIntensity" 
+                           style="width: 100%;" onchange="saveSettingsFromUI()">
+                    <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--brown-light);">
+                        <span>Light</span>
+                        <span>Medium</span>
+                        <span>Strong</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>⏰ Custom Reminder Times</h3>
+                <p style="font-size: 14px; color: var(--brown-light); margin-bottom: 15px;">
+                    Set specific times for reminders (like alarms)
+                </p>
+                
+                <div class="time-picker">
+                    <div>
+                        <label style="font-size: 12px; color: var(--brown-light);">Hour</label>
+                        <input type="number" id="reminderHour" min="1" max="12" placeholder="9">
+                    </div>
+                    <div>
+                        <label style="font-size: 12px; color: var(--brown-light);">Minute</label>
+                        <input type="number" id="reminderMinute" min="0" max="59" placeholder="00">
+                    </div>
+                    <div>
+                        <label style="font-size: 12px; color: var(--brown-light);">AM/PM</label>
+                        <select id="reminderAmPm" style="padding: 10px; border: 2px solid var(--sunflower-yellow); border-radius: 8px; font-size: 16px;">
+                            <option value="AM">AM</option>
+                            <option value="PM">PM</option>
+                        </select>
+                    </div>
+                    <button onclick="addReminderTime()">Add</button>
+                </div>
+                
+                <div id="reminderTimesList" style="margin-top: 15px;">
+                    <p style="text-align: center; color: var(--brown-light); padding: 10px;">No reminder times set</p>
+                </div>
+                
+                <button class="btn btn-secondary" onclick="testReminder()" style="margin-top: 15px; font-size: 14px;">
+                    🧪 Test Reminder Now
+                </button>
+            </div>
+
+            <div class="card">
+                <h3>📖 About</h3>
+                <p style="line-height: 1.6;">
+                    <strong>Dhapli Dhak Protector 🌻</strong><br><br>
+                    This littol app will help protect your brain cells till I can... 🌻 :p<br><br>
+                </p>
+            </div>
+
+            <button class="btn btn-secondary" onclick="exportData()">
+                💾 Export Data
+            </button>
+            <button class="btn btn-secondary" onclick="clearAllData()" style="color: #d32f2f;">
+                🗑️ Clear All Data
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Log Incident Modal -->
+    <div id="logModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeLogModal()">&times;</span>
+            <div id="step1" class="log-step">
+                <div class="modal-header">Where did it happen?</div>
+                <div class="form-group">
+                    <div class="radio-group" id="locationOptions"></div>
+                </div>
+                <button class="btn btn-primary" onclick="nextStep(2)">Next →</button>
+            </div>
+
+            <div id="step2" class="log-step hidden">
+                <div class="modal-header">What were you doing?</div>
+                <div class="form-group">
+                    <div class="radio-group" id="activityOptions"></div>
+                </div>
+                <button class="btn btn-secondary" onclick="nextStep(1)">← Back</button>
+                <button class="btn btn-primary" onclick="nextStep(3)">Next →</button>
+            </div>
+
+            <div id="step3" class="log-step hidden">
+                <div class="modal-header">How bad was it?</div>
+                <div class="form-group">
+                    <div class="radio-group" id="severityOptions"></div>
+                </div>
+                <button class="btn btn-secondary" onclick="nextStep(2)">← Back</button>
+                <button class="btn btn-primary" onclick="saveIncident()">Log Incident</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include the JavaScript -->
+    <script src="app.js"></script>
+
+</body>
+</html>

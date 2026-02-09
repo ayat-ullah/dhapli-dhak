@@ -1,0 +1,35 @@
+<svg width="512" height="512" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="256" cy="256" r="256" fill="#FFF9E6"/>
+  
+  <!-- Outer petals (sunflower yellow) -->
+  <g fill="#FFD54F">
+    <!-- Top petal -->
+    <ellipse cx="256" cy="100" rx="60" ry="80" />
+    <!-- Top-right petal -->
+    <ellipse cx="370" cy="140" rx="60" ry="80" transform="rotate(45 370 140)"/>
+    <!-- Right petal -->
+    <ellipse cx="410" cy="256" rx="60" ry="80" transform="rotate(90 410 256)"/>
+    <!-- Bottom-right petal -->
+    <ellipse cx="370" cy="370" rx="60" ry="80" transform="rotate(135 370 370)"/>
+    <!-- Bottom petal -->
+    <ellipse cx="256" cy="410" rx="60" ry="80" />
+    <!-- Bottom-left petal -->
+    <ellipse cx="140" cy="370" rx="60" ry="80" transform="rotate(225 140 370)"/>
+    <!-- Left petal -->
+    <ellipse cx="100" cy="256" rx="60" ry="80" transform="rotate(270 100 256)"/>
+    <!-- Top-left petal -->
+    <ellipse cx="140" cy="140" rx="60" ry="80" transform="rotate(315 140 140)"/>
+  </g>
+  
+  <!-- Center circle (brown) -->
+  <circle cx="256" cy="256" r="100" fill="#8D6E63"/>
+  
+  <!-- Happy face -->
+  <!-- Left eye -->
+  <circle cx="226" cy="236" r="15" fill="#5D4037"/>
+  <!-- Right eye -->
+  <circle cx="286" cy="236" r="15" fill="#5D4037"/>
+  <!-- Smile -->
+  <path d="M 220 270 Q 256 300 292 270" fill="none" stroke="#5D4037" stroke-width="8" stroke-linecap="round"/>
+</svg>
